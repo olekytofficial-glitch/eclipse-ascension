@@ -5,15 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>Top Arena Hero</title>
-  <link rel="icon" href="release-fd4d5e2/iskra-6592d76.icon.png">
+  <link rel="icon" href="release-fd4d5e2/iskra-1e89192.icon.png">
   <style>
     html, body { width: 100%; height: 100%; margin: 0; background: #0e1320; }
-    iframe { display: block; width: min(100%, 620px); height: 100%; height: 100dvh; margin: 0 auto; border: 0; }
+    main { position: relative; width: min(100%, 620px); height: 100%; height: 100dvh; margin: 0 auto; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
     a { color: #ffc887; }
+    .splash { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: #101725; color: #fff3da; text-align: center; }
+    .splash[hidden] { display: none; }
+    .splash img { position: absolute; inset: 0; width: 100%; height: 108%; object-fit: cover; object-position: center top; }
+    .splash::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0d142374, transparent 38%, transparent 64%, #0d1423e8); }
+    .brand, .loading { position: relative; z-index: 1; }
+    .brand { margin: clamp(28px, 7vh, 68px) 18px 0; }
+    .brand h1 { margin: 0; font: 800 clamp(40px, 9.5vw, 74px)/.88 Georgia, serif; letter-spacing: -.06em; text-transform: uppercase; text-shadow: 0 3px 20px #0e1320; }
+    .brand p { margin: 15px 0 0; color: #ffddab; font: 650 clamp(10px, 2.8vw, 14px)/1.4 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .loading { margin: 0 clamp(24px, 10vw, 66px) max(26px, env(safe-area-inset-bottom)); font: 600 12px/1.3 system-ui, sans-serif; }
+    .loading span { display: block; height: 3px; margin-top: 10px; overflow: hidden; background: #fae7bc39; border-radius: 6px; }
+    .loading span::before { content: ""; display: block; width: 34%; height: 100%; background: #e8c287; border-radius: inherit; animation: load 1.3s ease-in-out infinite alternate; }
+    @keyframes load { from { transform: translateX(0); } to { transform: translateX(194%); } }
+    @media (prefers-reduced-motion: reduce) { .loading span::before { animation: none; } }
   </style>
 </head>
 <body>
-  <iframe src="release-fd4d5e2/iskra-6592d76.html" title="Top Arena Hero" allow="autoplay"></iframe>
-  <noscript><a href="release-fd4d5e2/iskra-6592d76.html">Open the game</a></noscript>
+  <main>
+    <iframe id="game" src="release-fd4d5e2/iskra-1e89192.html" title="Top Arena Hero" allow="autoplay"></iframe>
+    <div id="splash" class="splash">
+      <img src="aurelian-loading.jpg" alt="" fetchpriority="high">
+      <div class="brand">
+        <h1>Top Arena<br>Hero</h1>
+        <p>By a gamer. For gamers.</p>
+      </div>
+      <div class="loading" role="status">Loading<span aria-hidden="true"></span></div>
+    </div>
+  </main>
+  <script>
+    const game = document.getElementById("game");
+    const splash = document.getElementById("splash");
+    const revealGame = () => { splash.hidden = true; };
+    const fallback = setTimeout(revealGame, 24000);
+    window.addEventListener("message", (event) => {
+      if (event.origin === location.origin && event.source === game.contentWindow && event.data === "top-arena-ready") {
+        clearTimeout(fallback);
+        revealGame();
+      }
+    });
+  </script>
+  <noscript>
+    <style>#splash { display: none; }</style>
+    <a href="release-fd4d5e2/iskra-1e89192.html">Open the game</a>
+  </noscript>
 </body>
 </html>
