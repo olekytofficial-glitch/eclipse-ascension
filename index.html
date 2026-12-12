@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>Top Arena Hero</title>
-  <link rel="icon" href="release-fd4d5e2/iskra-c5c43c5.icon.png">
+  <link rel="icon" href="release-fd4d5e2/iskra-eba7f4c.icon.png">
   <style>
     html, body { width: 100%; height: 100%; margin: 0; background: #0e1320; }
     main { position: relative; width: min(100%, 620px); height: 100%; height: 100dvh; margin: 0 auto; }
+    @media (orientation: landscape) and (pointer: coarse) {
+      main { width: 100%; }
+      html[data-layout="portrait"] main { width: min(100%, 60vh); width: min(100%, 60dvh); }
+    }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
     a { color: #ffc887; }
     .splash { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: #101725; color: #fff3da; text-align: center; }
@@ -28,7 +32,7 @@
 </head>
 <body>
   <main>
-    <iframe id="game" src="release-fd4d5e2/iskra-c5c43c5.html" title="Top Arena Hero" allow="autoplay"></iframe>
+    <iframe id="game" src="release-fd4d5e2/iskra-eba7f4c.html" title="Top Arena Hero" allow="autoplay"></iframe>
     <div id="splash" class="splash">
       <img src="aurelian-loading.jpg" alt="" fetchpriority="high">
       <div class="brand">
@@ -41,10 +45,17 @@
   <script>
     const game = document.getElementById("game");
     const splash = document.getElementById("splash");
+    try { document.documentElement.dataset.layout = localStorage.getItem("top-arena.layout") || "auto"; } catch {}
     const revealGame = () => { splash.hidden = true; };
     const fallback = setTimeout(revealGame, 24000);
     window.addEventListener("message", (event) => {
-      if (event.origin === location.origin && event.source === game.contentWindow && event.data === "top-arena-ready") {
+      if (event.origin !== location.origin || event.source !== game.contentWindow) return;
+      if (event.data === "top-arena-layout:auto" || event.data === "top-arena-layout:portrait") {
+        const layout = event.data.split(":")[1];
+        document.documentElement.dataset.layout = layout;
+        try { localStorage.setItem("top-arena.layout", layout); } catch {}
+      }
+      if (event.data === "top-arena-ready") {
         clearTimeout(fallback);
         revealGame();
       }
@@ -52,7 +63,7 @@
   </script>
   <noscript>
     <style>#splash { display: none; }</style>
-    <a href="release-fd4d5e2/iskra-c5c43c5.html">Open the game</a>
+    <a href="release-fd4d5e2/iskra-eba7f4c.html">Open the game</a>
   </noscript>
 </body>
 </html>
